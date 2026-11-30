@@ -59,6 +59,13 @@ def generate_launch_description():
       parameters=[config],
       output='screen'
       #arguments=['--ros-args', '--log-level', 'debug'],    
+    ),
+    Node(
+      package='renogy_rover',
+      executable='rover_status_publisher',
+      name='Renogy',
+      parameters=[config],
+      output='screen'
     )
   ]
                            

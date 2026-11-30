@@ -94,3 +94,8 @@ WX:
     port: "/dev/ttyUSB1"
     baud: 4800
     frame_id: "WX"
+Renogy:
+  ros__parameters:
+    port: '/dev/ttyUSB2'
+    slave_address: 1
+    publish_rate_hz: 1.0
