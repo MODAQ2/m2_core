@@ -89,3 +89,8 @@ Workhorse:
     beam_angle: 0
 
     adcpTopic: "/adcp"
+WX:
+  ros__parameters:
+    port: "/dev/ttyUSB1"
+    baud: 4800
+    frame_id: "WX"
