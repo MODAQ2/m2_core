@@ -1,0 +1,10 @@
+std_msgs/Header header
+uint64 ens_timestamp
+uint32 ens_num
+float32 heading
+float32 pitch
+float32 roll
+float32 temperature
+float32[] depth
+float32[] mag
+float32[] dir

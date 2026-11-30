@@ -38,13 +38,12 @@ def generate_launch_description():
         parameters = [config]
     ),
     Node(
-            package='bluespace_ai_xsens_mti_driver',
-            executable='xsens_mti_node',
-            name='XsensINS',
+            package='workhorse_adcp',
+            executable='adcp_node_serial_async',
+            name='Workhorse',
             output='screen',
-            parameters=[config],
-            arguments=[]
-            ),
+            parameters=[config]
+        ),
     Node(
     package    = "bag_recorder",
     executable = "bag_recorder_node",
