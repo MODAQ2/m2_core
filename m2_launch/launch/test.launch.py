@@ -28,30 +28,30 @@ def generate_launch_description():
 
   return LaunchDescription([
 
-    # Node(
-    #     name = "AdnavCompass",
-    #     package = 'adnav_driver',
-    #     executable = 'adnav_driver',
-    #     emulate_tty = True,
-    #     output = 'screen',
-    #     # arguments=['--ros-args', '--log-level', 'debug'],
-    #     parameters = [config]
-    # ),
-    # Node(
-    #         package='workhorse_adcp',
-    #         executable='adcp_node_serial_async',
-    #         name='Workhorse',
-    #         output='screen',
-    #         parameters=[config]
-    #     ),
-    # Node(
-    # package    = "bag_recorder",
-    # executable = "bag_recorder_node",
-    # ## Automatically gets named BagRecorded - do not add name= ""
-    # parameters = [config],
-    # output="screen",
-    # respawn = True
-    # ),
+    Node(
+        name = "AdnavCompass",
+        package = 'adnav_driver',
+        executable = 'adnav_driver',
+        emulate_tty = True,
+        output = 'screen',
+        # arguments=['--ros-args', '--log-level', 'debug'],
+        parameters = [config]
+    ),
+    Node(
+            package='workhorse_adcp',
+            executable='adcp_node_serial_async',
+            name='Workhorse',
+            output='screen',
+            parameters=[config]
+        ),
+    Node(
+    package    = "bag_recorder",
+    executable = "bag_recorder_node",
+    ## Automatically gets named BagRecorded - do not add name= ""
+    parameters = [config],
+    output="screen",
+    respawn = True
+    ),
     Node(
       package='nmea_comms',
       executable='serial_node',
