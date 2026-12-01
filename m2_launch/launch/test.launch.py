@@ -61,6 +61,14 @@ def generate_launch_description():
       #arguments=['--ros-args', '--log-level', 'debug'],    
     ),
     Node(
+      package='nmea_comms',
+      executable='serial_node',
+      name='SVS',
+      parameters=[config],
+      output='screen'
+      #arguments=['--ros-args', '--log-level', 'debug'],    
+    ),
+    Node(
       package='renogy_rover',
       executable='rover_status_publisher',
       name='Renogy',
