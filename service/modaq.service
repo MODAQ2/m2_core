@@ -10,6 +10,12 @@ WantedBy=multi-user.target
 
 [Service]
 Type=simple
+
+#mods to run as m2 not root, JMR 10/27/26:
+User=m2
+Group=m2
+LimitRTPRIO=49
+
 Environment="HOME=/home/m2"
 Environment= "ROS_DOMAIN_ID=13"
 WorkingDirectory=/home/m2/M2GO/MODAQ2-RD

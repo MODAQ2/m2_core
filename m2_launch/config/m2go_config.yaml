@@ -12,12 +12,12 @@ LabjackAINSlow:
 LabjackDO:
   ros__parameters:
     IPAddress: "10.10.59.99"
-    doTopic: "/do"
-LabjackDIN:
+    #doTopic: "/do"
+LabjackDIO_State:
   ros__parameters:
     IPAddress: "10.10.59.99"
     sampleRateMS: 500 #10
-    dinTopic: "/din"
+    dinTopic: "/T8dio_state"
 LabjackDAC:
   ros__parameters:
     IPAddress: "10.10.59.99"

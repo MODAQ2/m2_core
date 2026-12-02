@@ -3,6 +3,7 @@ import yaml
 import os
 from launch import LaunchDescription
 from launch_ros.actions import  Node
+from launch.actions import SetEnvironmentVariable
 from launch_ros.actions.node import ExecuteProcess
 from datetime import datetime
 from ament_index_python.packages import get_package_share_directory
@@ -30,6 +31,7 @@ dataPath = f"{cfg['BagRecorder']['ros__parameters']['dataFolder']}/Bag_{systemSt
 def generate_launch_description():
 
   return LaunchDescription([
+    SetEnvironmentVariable('ROS_DOMAIN_ID', '13'),
     Node(
     package    = "bag_recorder",
     executable = "bag_recorder_node",
@@ -69,6 +71,14 @@ def generate_launch_description():
     parameters = [config],
     output="both",
     respawn = True
+    ),    
+    Node(
+    package    = "labjack_t8_ros2",
+    executable = "labjack_hmi_control",
+    name = "LabjackHMI",
+    parameters = [config],
+    output="both",
+    respawn = True
     ),
     Node(
     package    = "labjack_t8_ros2",
@@ -81,21 +91,17 @@ def generate_launch_description():
     Node(
     package    = "labjack_t8_ros2",
     executable = "labjack_dio_reader",
-    name = "LabjackDIN",
+    name = "LabjackDIO_State",
     parameters = [config],
     output="both",
     respawn = True
     ),
-    # Node(
-    # package='rosbridge_server_m2',
-    # executable='rosbridge_websocket',
-    # name='Rosbridge',
-    # parameters=[config],
-    # ),
-    # Node(
-    # package='rosapi',
-    # executable='rosapi_node',
-    # ),
+    Node(
+    package='rosbridge_server_m2',
+    executable='rosbridge_websocket',
+    name='Rosbridge',
+    parameters=[config],
+    ),
     Node(
     name = 'AdnavCompass',
     package = 'adnav_driver',
@@ -120,6 +126,15 @@ def generate_launch_description():
     output='both',
     parameters=[config],
     arguments=[]
+    ),
+    Node(
+    package='rosapi',
+    executable='rosapi_node',
+    name="rosapi",
+    parameters=[{'topics_pub_glob': "[*]",
+                   'topics_sub_glob': "[*]",
+                   'params_glob': "[*]",
+                   'services_glob': "[*]",}],
     ),
     # Node(
     # package='m2_control',
