@@ -50,8 +50,8 @@ AdnavCompass:
     # Warning on some systems this is performance limited.  
     # The configuration will be rejected if publissh_us < read_us
     # Units are in μs. 20000 = 50Hz | 1000 = 1000Hz etc.
-    publish_us: 100000
-    read_us: 1000
+    publish_us: 100000 # 10 Hz
+    read_us: 50000 #20 Hz
 
     # This is the setup for what ANPP Packets you wish to read from your
     # device. It must have an even number of entries
@@ -68,7 +68,7 @@ AdnavCompass:
     
     # The size of the packet period in Microseconds. 
     # Bounded to [1000-65535] [1000Hz-15.29Hz]
-    packet_timer_period: 10000
+    packet_timer_period: 50000 #20 Hz
 Workhorse:
   ros__parameters:
     serial_port: "/dev/ttyUSB0"
@@ -104,3 +104,21 @@ SVS:
     port: '/dev/ttyUSB3'
     baud: 9600
     frame_id: 'SVS'
+TimeSync:
+  ros__parameters:
+    enableSMTP: false
+    statusPeriodMS: 30000
+    enableTimeStatusTopic: true
+#StatusLogger:
+#  ros__parameters:
+#    csv_save_path: /media/m2/NVME/Logs
+#    file_length_min: 1
+#    upload_to_aws: false
+AWSUploader:
+  ros__parameters:
+    filePrefix: "/mcap_test/" 
+    bucketName: "cmb-dev-891377394725-us-west-2-an" 
+    region: "us-west-2"
+    upload_mcap: true
+    upload_csv: false
+    delete_csv_on_success: true

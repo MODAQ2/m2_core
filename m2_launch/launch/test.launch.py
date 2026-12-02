@@ -29,28 +29,28 @@ def generate_launch_description():
   return LaunchDescription([
 
     Node(
-        name = "AdnavCompass",
-        package = 'adnav_driver',
-        executable = 'adnav_driver',
-        emulate_tty = True,
-        output = 'screen',
-        # arguments=['--ros-args', '--log-level', 'debug'],
-        parameters = [config]
+      name = "AdnavCompass",
+      package = 'adnav_driver',
+      executable = 'adnav_driver',
+      emulate_tty = True,
+      output = 'screen',
+      # arguments=['--ros-args', '--log-level', 'debug'],
+      parameters = [config]
     ),
     Node(
-            package='workhorse_adcp',
-            executable='adcp_node_serial_async',
-            name='Workhorse',
-            output='screen',
-            parameters=[config]
+      package='workhorse_adcp',
+      executable='adcp_node_serial_async',
+      name='Workhorse',
+      output='screen',
+      parameters=[config]
         ),
     Node(
-    package    = "bag_recorder",
-    executable = "bag_recorder_node",
-    ## Automatically gets named BagRecorded - do not add name= ""
-    parameters = [config],
-    output="screen",
-    respawn = True
+      package    = "bag_recorder",
+      executable = "bag_recorder_node",
+      ## Automatically gets named BagRecorded - do not add name= ""
+      parameters = [config],
+      output="screen",
+      respawn = True
     ),
     Node(
       package='nmea_comms',
@@ -72,6 +72,13 @@ def generate_launch_description():
       package='renogy_rover',
       executable='rover_status_publisher',
       name='Renogy',
+      parameters=[config],
+      output='screen'
+    ),
+    Node(
+      package='time_sync_status',
+      executable='time_sync_status_node',
+      name='TimeSync',
       parameters=[config],
       output='screen'
     )
