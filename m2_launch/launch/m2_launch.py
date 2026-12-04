@@ -27,10 +27,23 @@ shutil.copy(config, logPath+"/"+systemStartTime+"_"+configName)
 
 dataPath = f"{cfg['BagRecorder']['ros__parameters']['dataFolder']}/Bag_{systemStartTime}"
 
+
+## Secrets
+emlConfig = yaml.safe_load(open("/home/m2/.modaq/email_config.yaml"))
+emailSendAddr = emlConfig["emailSendAddr"]
+emailSendPwd = emlConfig["emailSendPwd"]
+
 def generate_launch_description():
 
   return LaunchDescription([
-
+    Node(
+    package    = "m2_supervisor",
+    executable = "m2_supervisor_node",
+    name = "M2Supervisor",
+    parameters = [config, {"emailSendAddr": emailSendAddr, "emailSendPwd": emailSendPwd}], #override with email secrets
+    output="screen",
+    respawn = True
+    ),
     Node(
       name = "AdnavCompass",
       package = 'adnav_driver',
@@ -60,7 +73,7 @@ def generate_launch_description():
       executable='serial_node',
       name='WX',
       parameters=[config],
-      output='screen'
+      output='screen',
       #arguments=['--ros-args', '--log-level', 'debug'],    
     ),
     Node(
@@ -68,7 +81,7 @@ def generate_launch_description():
       executable='serial_node',
       name='SVS',
       parameters=[config],
-      output='screen'
+      output='screen',
       #arguments=['--ros-args', '--log-level', 'debug'],    
     ),
     Node(

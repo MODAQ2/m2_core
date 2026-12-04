@@ -10,12 +10,10 @@ M2Supervisor:
   ros__parameters:
     loggerPath: "/media/m2/NVME/Logs"
     loggerLimitBytes: 1000000
-    emailSendAddr: "youremailwithsmtpenabled@email.com"
-    emailSendPwd: "passwordhere"
     emailGroup1:
-      - "youremail@email.com"      
+      - "casey.nichols@nlr.gov"     
     emailGroup2:
-      - "youremail2@email.com"
+      - "caseylloydnichols@gmail.com"
     analyzedTopics:
       - /ain_flap
       - /T8din
@@ -50,7 +48,7 @@ AdnavCompass:
     # Warning on some systems this is performance limited.  
     # The configuration will be rejected if publissh_us < read_us
     # Units are in μs. 20000 = 50Hz | 1000 = 1000Hz etc.
-    publish_us: 100000 # 10 Hz
+    publish_us: 1000000 # 1 Hz
     read_us: 50000 #20 Hz
 
     # This is the setup for what ANPP Packets you wish to read from your
@@ -94,6 +92,7 @@ WX:
     port: "/dev/ttyUSB1"
     baud: 4800
     frame_id: "WX"
+    publish_raw_nmea_strings: false
 Renogy:
   ros__parameters:
     port: '/dev/ttyUSB2'
@@ -104,6 +103,7 @@ SVS:
     port: '/dev/ttyUSB3'
     baud: 9600
     frame_id: 'SVS'
+    publish_raw_nmea_strings: false
 TimeSync:
   ros__parameters:
     enableSMTP: false
@@ -121,4 +121,4 @@ AWSUploader:
     region: "us-west-2"
     upload_mcap: true
     upload_csv: false
-    delete_csv_on_success: true
+    delete_file_on_success: true

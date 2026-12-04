@@ -25,7 +25,7 @@ class M2Supervisor : public rclcpp::Node
 {
 public:
   M2Supervisor()
-      : Node("M2Supervisor"), emlr(), logr(), snzr(), bagAnalyzer()
+      : Node("M2Supervisor"), emlr(), logr(), snzr()
   {
     // Declare and get parameters
     this->declare_parameter<std::string>("loggerPath", "");
@@ -74,9 +74,10 @@ public:
 
     publisher_sysmsg = this->create_publisher<modaq_messages::msg::Systemmsg>("/system_messenger", 10);
     modaq_messages::msg::Systemmsg initmsg;
-    initmsg.email_option = 0;
+    initmsg.email_option = 2;
     initmsg.header.stamp = now();
-    initmsg.message_tag = "M2Supervisor Started";
+    initmsg.message_tag = "CMB MODAQ Started";
+    initmsg.message_body = "MODAQ has restarted";
     initmsg.log_enable = true;
     publisher_sysmsg->publish(initmsg);
   }
@@ -164,35 +165,7 @@ private:
     return snzr.snoozeInput(msgSnz.message_tag, msgSnz.snooze_time);
   }
 
-  void bag_analyzer_callback()
-  {
-    RCLCPP_INFO(this->get_logger(), "Processing checking bag");
-    startTime();
-    auto newestMcapFile = bagAnalyzer.findNewestMcapFile(folderPath);
-    if (!newestMcapFile)
-    {
-      std::cout << "No .mcap files found." << std::endl;
-      return;
-    }
-    std::cout << "Folder Search: ";
-    stopTime();
-    for (const auto &topicNameToFind : loggedTopics)
-    {
-      startTime();
 
-      try
-      {
-        auto [topicName, messageCount] = bagAnalyzer.analyzeBag(newestMcapFile->string(), topicNameToFind);
-        std::cout << "Found topic: " << topicName << ", message count: " << messageCount << std::endl;
-      }
-      catch (const std::exception &e)
-      {
-        std::cerr << "Error analyzing topic: " << topicNameToFind << ", error: " << e.what() << std::endl;
-      }
-      std::cout << "Topic Search: " << topicNameToFind << "  ";
-      stopTime();
-    }
-  }
 
   void startTime()
   {

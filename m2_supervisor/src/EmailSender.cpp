@@ -76,18 +76,18 @@ bool EmailSender::sendEmail(const std::vector<std::string> &recipients, const st
     messageOffset = 0;
 
     // Enable verbose output for debugging
-    CURLcode resVerbose = curl_easy_setopt(curl, CURLOPT_VERBOSE, 1L);
+    CURLcode resVerbose = curl_easy_setopt(curl, CURLOPT_VERBOSE, 0L);
     // std::cout << "Verbose: " << curl_easy_strerror(resVerbose) << std::endl;
 
     // Ensure SSL/TLS is used if required by your SMTP server
     CURLcode resUseSSL = curl_easy_setopt(curl, CURLOPT_USE_SSL, CURLUSESSL_ALL);
     // std::cout << "Use SSL: " << curl_easy_strerror(resUseSSL) << std::endl;
 
-    // Set the timeout for the entire request to 2 seconds
-    curl_easy_setopt(curl, CURLOPT_TIMEOUT, 2L);
+    // Set the timeout for the entire request to 10 seconds
+    curl_easy_setopt(curl, CURLOPT_TIMEOUT, 10L);
 
-    // Set the timeout for the connection phase to 2 seconds
-    curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 2L);
+    // Set the timeout for the connection phase to 10 seconds
+    curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 10L);
 
     // Set the payload source callback and the data pointer
     CURLcode resReadFunc = curl_easy_setopt(curl, CURLOPT_READFUNCTION, &EmailSender::payloadSource);

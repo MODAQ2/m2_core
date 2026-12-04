@@ -4,10 +4,13 @@ Documentation=man:phc2sys
 Requires=ptp4l.service
 After=ptp4l.service
 Before=time-sync.target
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
 ExecStart=/usr/sbin/phc2sys -w -s eth0 -u 5
+Restart=always
+RestartSec=5
 
 [Install]
 WantedBy=multi-user.target

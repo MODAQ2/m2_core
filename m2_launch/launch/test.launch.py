@@ -24,26 +24,14 @@ systemStartTime = datetime.utcnow().strftime("%Y_%m_%d_%H_%M_%S")
 ## Copy config file for later review
 shutil.copy(config, logPath+"/"+systemStartTime+"_"+configName)
 
+## Secrets
+emlConfig = yaml.safe_load(open("/home/m2/.modaq/email_config.yaml"))
+emailSendAddr = emlConfig["emailSendAddr"]
+emailSendPwd = emlConfig["emailSendPwd"]
+
 def generate_launch_description():
 
   return LaunchDescription([
-
-    Node(
-      name = "AdnavCompass",
-      package = 'adnav_driver',
-      executable = 'adnav_driver',
-      emulate_tty = True,
-      output = 'screen',
-      # arguments=['--ros-args', '--log-level', 'debug'],
-      parameters = [config]
-    ),
-    Node(
-      package='workhorse_adcp',
-      executable='adcp_node_serial_async',
-      name='Workhorse',
-      output='screen',
-      parameters=[config]
-        ),
     Node(
       package    = "bag_recorder",
       executable = "bag_recorder_node",
@@ -53,34 +41,12 @@ def generate_launch_description():
       respawn = True
     ),
     Node(
-      package='nmea_comms',
-      executable='serial_node',
-      name='WX',
-      parameters=[config],
-      output='screen'
-      #arguments=['--ros-args', '--log-level', 'debug'],    
-    ),
-    Node(
-      package='nmea_comms',
-      executable='serial_node',
-      name='SVS',
-      parameters=[config],
-      output='screen'
-      #arguments=['--ros-args', '--log-level', 'debug'],    
-    ),
-    Node(
-      package='renogy_rover',
-      executable='rover_status_publisher',
-      name='Renogy',
-      parameters=[config],
-      output='screen'
-    ),
-    Node(
-      package='time_sync_status',
-      executable='time_sync_status_node',
-      name='TimeSync',
-      parameters=[config],
-      output='screen'
+    package    = "m2_supervisor",
+    executable = "m2_supervisor_node",
+    name = "M2Supervisor",
+    parameters = [config, {"emailSendAddr": emailSendAddr, "emailSendPwd": emailSendPwd}], #override with email secrets
+    output="screen",
+    respawn = True
     )
   ]
                            
