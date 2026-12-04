@@ -13,7 +13,7 @@ M2Supervisor:
     emailGroup1:
       - "casey.nichols@nlr.gov"     
     emailGroup2:
-      - "caseylloydnichols@gmail.com"
+      - ""
     analyzedTopics:
       - /ain_flap
       - /T8din
@@ -92,7 +92,7 @@ WX:
     port: "/dev/ttyUSB1"
     baud: 4800
     frame_id: "WX"
-    publish_raw_nmea_strings: false
+    publish_raw_nmea_string: false
 Renogy:
   ros__parameters:
     port: '/dev/ttyUSB2'
@@ -103,7 +103,7 @@ SVS:
     port: '/dev/ttyUSB3'
     baud: 9600
     frame_id: 'SVS'
-    publish_raw_nmea_strings: false
+    publish_raw_nmea_string: false
 TimeSync:
   ros__parameters:
     enableSMTP: false
