@@ -32,8 +32,34 @@ bool EmailSender::sendEmail(const std::vector<std::string> &recipients, const st
         return false;
     }
 
+    std::vector<std::string> validRecipients;
+    for (const auto &recipient : recipients)
+    {
+        if (recipient.find_first_not_of(" \t\r\n") == std::string::npos)
+        {
+            std::cerr << "Skipping blank email recipient." << std::endl;
+            continue;
+        }
+        validRecipients.push_back(recipient);
+    }
+
+    if (validRecipients.empty())
+    {
+        std::cerr << "Failed to send email: no recipients configured." << std::endl;
+        return false;
+    }
+
     // Reset the CURL handle to ensure a clean state
     curl_easy_reset(curl);
+
+    errorBuffer[0] = '\0';
+    CURLcode errorBufferResult = curl_easy_setopt(curl, CURLOPT_ERRORBUFFER, errorBuffer);
+    if (errorBufferResult != CURLE_OK)
+    {
+        std::cerr << "Failed to configure libcurl error reporting: "
+                  << curl_easy_strerror(errorBufferResult) << std::endl;
+        return false;
+    }
 
     std::string url = "smtp://" + smtpServer;
 
@@ -51,7 +77,7 @@ bool EmailSender::sendEmail(const std::vector<std::string> &recipients, const st
 
     struct curl_slist *recipientsList = nullptr;
 
-    for (const auto &recipient_curl : recipients)
+    for (const auto &recipient_curl : validRecipients)
     {
         recipientsList = curl_slist_append(recipientsList, ("<" + recipient_curl + ">").c_str());
     }
@@ -60,12 +86,9 @@ bool EmailSender::sendEmail(const std::vector<std::string> &recipients, const st
     CURLcode resMailRcpt = curl_easy_setopt(curl, CURLOPT_MAIL_RCPT, recipientsList);
     // std::cout << "Mail Recipient: " << curl_easy_strerror(resMailRcpt) << std::endl;
 
-    // Simplified email body for testing
     message = "To: ";
-    std::cout << message << std::endl;
-    for (const auto &recipient : recipients)
+    for (const auto &recipient : validRecipients)
     {
-        std::cout << &recipient << std::endl;
         message += recipient + ",";
     }
     message.pop_back(); // Remove the trailing comma
@@ -106,7 +129,19 @@ bool EmailSender::sendEmail(const std::vector<std::string> &recipients, const st
 
     if (res != CURLE_OK)
     {
-        std::cerr << "Failed to send email: " << curl_easy_strerror(res) << std::endl;
+        long responseCode = 0;
+        CURLcode infoResult = curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &responseCode);
+        std::cerr << "Failed to send email: " << curl_easy_strerror(res)
+                  << " (curl code " << static_cast<int>(res) << ")";
+        if (errorBuffer[0] != '\0')
+        {
+            std::cerr << ": " << errorBuffer;
+        }
+        if (infoResult == CURLE_OK && responseCode != 0)
+        {
+            std::cerr << " (last SMTP response code: " << responseCode << ")";
+        }
+        std::cerr << std::endl;
         return false;
     }
 

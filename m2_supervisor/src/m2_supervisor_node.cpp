@@ -61,7 +61,7 @@ public:
     folderPath = parameters[1].as_string();
 
     RCLCPP_INFO(this->get_logger(), "loggedTopic[0]: %s", loggedTopics[0].c_str());
-    RCLCPP_INFO(this->get_logger(), "emailGroup2: %s", grp2[0].c_str());
+    RCLCPP_INFO(this->get_logger(), "emailGroup2: %zu recipients", grp2.size());
 
     logr.setBasePathandSize(loggerPath, loggerLimitBytes);
     emlr.setCredentials("smtp.gmail.com:587", emailSendAddr, emailSendPwd);
@@ -119,7 +119,8 @@ private:
     if (msngr.email_option != 0)
     {
       std::cout << "Attempting Email" << std::endl;
-      std::cout << "email success: " << sendEmail(msngr, &emlr) << std::endl;
+      bool success = sendEmail(msngr, &emlr);
+      std::cout << "email success: " << success << std::endl;
     }
 
     if (msngr.log_enable != 0)

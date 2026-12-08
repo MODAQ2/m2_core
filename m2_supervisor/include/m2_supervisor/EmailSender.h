@@ -20,6 +20,7 @@ private:
     std::string password;
     std::string message;
     size_t messageOffset;
+    char errorBuffer[CURL_ERROR_SIZE] = {};
 
     static size_t payloadSource(void *ptr, size_t size, size_t nmemb, void *userp);
 };
