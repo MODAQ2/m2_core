@@ -92,6 +92,13 @@ def generate_launch_description():
       output='screen'
     ),
     Node(
+      package='renogy_rover',
+      executable='power_control_node',
+      name='PowerControl',
+      parameters=[config],
+      output='screen'
+    ),
+    Node(
       package='time_sync_status',
       executable='time_sync_status_node',
       name='TimeSync',

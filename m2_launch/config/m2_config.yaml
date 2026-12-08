@@ -122,3 +122,18 @@ AWSUploader:
     upload_mcap: true
     upload_csv: false
     delete_file_on_success: true
+PowerControl:
+  ros__parameters:
+    LVL1_SOC_Percent: 50.0
+    LVL2_SOC_Percent: 40.0
+    LVL3_SOC_Percent: 30.0
+    status_timeout_seconds: 120.0
+    # Email options: 0 = none, 1 = group 1, 2 = both groups.
+    # A snooze time of 0 disables snoozing.
+    LVL1_email_option: 0
+    LVL1_snooze_time_seconds: 3600
+    LVL2_email_option: 0
+    LVL2_snooze_time_seconds: 3600
+    LVL3_email_option: 1
+    LVL3_snooze_time_seconds: 3600
+    email_option: 0 # Connection and return-to-normal messages.
