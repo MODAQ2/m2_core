@@ -2,6 +2,8 @@
 import yaml
 import os
 from launch import LaunchDescription
+from launch.actions import RegisterEventHandler
+from launch.event_handlers import OnProcessStart
 from launch_ros.actions import  Node
 from launch_ros.actions.node import ExecuteProcess
 from datetime import datetime
@@ -34,16 +36,16 @@ emailSendAddr = emlConfig["emailSendAddr"]
 emailSendPwd = emlConfig["emailSendPwd"]
 
 def generate_launch_description():
-
-  return LaunchDescription([
-    Node(
+  supervisor = Node(
     package    = "m2_supervisor",
     executable = "m2_supervisor_node",
     name = "M2Supervisor",
     parameters = [config, {"emailSendAddr": emailSendAddr, "emailSendPwd": emailSendPwd}], #override with email secrets
     output="screen",
     respawn = True
-    ),
+  )
+
+  remaining_nodes = [
     Node(
       name = "AdnavCompass",
       package = 'adnav_driver',
@@ -114,6 +116,14 @@ def generate_launch_description():
     parameters = [config]
     ),
   ]
-                           
-   )
+
+  return LaunchDescription([
+    RegisterEventHandler(
+      OnProcessStart(
+        target_action=supervisor,
+        on_start=remaining_nodes,
+      )
+    ),
+    supervisor,
+  ])
 

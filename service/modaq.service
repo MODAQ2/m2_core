@@ -34,8 +34,12 @@ Environment=AWS_CONFIG_FILE=/home/m2/.aws/config
 ############################
 WorkingDirectory=/home/m2/cmb_ws
 
+ExecStartPre=/bin/sleep 5
+
+# Turn on the i2c Relay for the Adnav
+ExecStartPre=/bin/bash -c '/usr/sbin/i2cset -y 1 0x10 0x01 0xff; rc=$?; echo "i2cset rc=$rc val=$(/usr/sbin/i2cget -y 1 0x10 0x01 2>&1)"; exit $rc'
 # Give NIC, PTP, and clocks time to stabilize
-ExecStartPre=/bin/sleep 15
+ExecStartPre=/bin/sleep 90
 
 # Inline shell script:
 ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash; source /home/m2/cmb_ws/install/setup.bash; ros2 launch m2_launch m2_launch.py'
