@@ -101,6 +101,8 @@ sudo systemctl stop modaq.service
 sudo systemctl restart modaq.service
 ```
 
+> **Note:** Changes to `modaq.conf` are only read at startup. After editing `modaq.conf`, restart the service (`sudo systemctl restart modaq.service`) for the changes to take effect.
+
 ### Viewing Logs
 
 ```bash
