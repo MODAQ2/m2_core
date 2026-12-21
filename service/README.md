@@ -9,6 +9,7 @@ This directory contains `systemd` service files and configuration used to automa
 | File | Description |
 |------|-------------|
 | `modaq.service` | Launches the MODAQ 2.0 ROS2 application on system startup |
+| `modaq.conf` | Prevents `needrestart` from restarting `modaq.service` during unattended upgrades |
 | `phc2sys.service` | Synchronizes the system clock to the PTP Hardware Clock (PHC) |
 | `ptp4l.service` | Runs the PTP daemon to sync the PHC to a grandmaster clock |
 | `ptp4l.conf` | Configuration file for the `ptp4l` PTP daemon |
@@ -86,6 +87,12 @@ PTP (Precision Time Protocol) keeps the system clock tightly synchronized to a g
 sudo cp modaq.service /etc/systemd/system/modaq.service
 sudo systemctl daemon-reload
 sudo systemctl enable modaq.service
+```
+
+The `modaq.conf` file can be copied to `/etc/needrestart/conf.d/modaq.conf` to prevent `needrestart` from restarting the MODAQ process during unattended upgrades:
+
+```bash
+sudo cp modaq.conf /etc/needrestart/conf.d/modaq.conf
 ```
 
 ### Starting / Stopping
