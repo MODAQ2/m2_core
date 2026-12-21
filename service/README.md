@@ -17,7 +17,7 @@ This directory contains `systemd` service files and configuration used to automa
 
 ## PTP Setup
 
-PTP (Precision Time Protocol) keeps the system clock tightly synchronized to a grandmaster clock over the network. Both `ptp4l` and `phc2sys` must be configured and running before MODAQ 2.0 starts.
+PTP (Precision Time Protocol) keeps the system clock tightly synchronized to a grandmaster clock over the network. Configure both `ptp4l` and `phc2sys` for synchronized timestamps. MODAQ requests `phc2sys` at startup but continues running if it fails or restarts; timestamps may be inaccurate while synchronization is unavailable. Starting `phc2sys` does not itself guarantee that the clock is synchronized.
 
 ### Step-by-Step
 

@@ -1,8 +1,7 @@
 [Unit]
 Description=ROS2 MODAQ-CMB launcher
 After=network-online.target phc2sys.service
-Wants=network-online.target
-Requires=phc2sys.service
+Wants=network-online.target phc2sys.service
 
 # Disable start-rate limiting (important for field recovery)
 StartLimitIntervalSec=0
