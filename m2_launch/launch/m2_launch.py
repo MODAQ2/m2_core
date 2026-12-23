@@ -52,15 +52,18 @@ def generate_launch_description():
       executable = 'adnav_driver',
       emulate_tty = True,
       output = 'screen',
-      # arguments=['--ros-args', '--log-level', 'debug'],
-      parameters = [config]
+      arguments=['--ros-args', '--log-level', 'error'],
+      parameters = [config],
+      respawn = True
+
     ),
     Node(
       package='workhorse_adcp',
       executable='adcp_node_serial_async',
       name='Workhorse',
       output='screen',
-      parameters=[config]
+      parameters=[config],
+      respawn = True
         ),
     Node(
       package    = "bag_recorder",
@@ -76,7 +79,8 @@ def generate_launch_description():
       name='WX',
       parameters=[config],
       output='screen',
-      #arguments=['--ros-args', '--log-level', 'debug'],    
+      #arguments=['--ros-args', '--log-level', 'debug'], ,
+      respawn = True   
     ),
     Node(
       package='nmea_comms',
@@ -84,28 +88,32 @@ def generate_launch_description():
       name='SVS',
       parameters=[config],
       output='screen',
-      #arguments=['--ros-args', '--log-level', 'debug'],    
+      #arguments=['--ros-args', '--log-level', 'debug'],  ,
+      respawn = True  
     ),
     Node(
       package='renogy_rover',
       executable='rover_status_publisher',
       name='Renogy',
       parameters=[config],
-      output='screen'
+      output='screen',
+      respawn = True
     ),
     Node(
       package='renogy_rover',
       executable='power_control_node',
       name='PowerControl',
       parameters=[config],
-      output='screen'
+      output='screen',
+      respawn = True
     ),
     Node(
       package='time_sync_status',
       executable='time_sync_status_node',
       name='TimeSync',
       parameters=[config],
-      output='screen'
+      output='screen',
+      respawn = True
     ),
     Node(
     package    = "aws_s3_uploader",
